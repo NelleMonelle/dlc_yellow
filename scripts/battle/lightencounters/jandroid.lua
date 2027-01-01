@@ -5,8 +5,8 @@ function Jandroid:init()
 
     self.text = "* Jandroid strolls up, whistling\na pitchy tune."
 
-    if Game:getFlag("steamworks_kills") >= 13 then
-        local enemies_left = 20 - Game:getFlag("steamworks_kills")
+    if Game:getFlag("steamworks_kills", 0) >= 13 then
+        local enemies_left = 20 - Game:getFlag("steamworks_kills", 0)
         local mus_pitch = 1
         if enemies_left > 0 then
             mus_pitch = (enemies_left / 7)
@@ -27,7 +27,7 @@ end
 function Jandroid:createBackground()
     if self.background then
         local background = Sprite("ui/lightbattle/backgrounds/standard", 0, 0, SCREEN_HEIGHT, SCREEN_WIDTH)
-        background:setColor({238 / 255, 71 / 255, 122 / 255, 1})
+        background:setColor({ 238 / 255, 71 / 255, 122 / 255, 1 })
         background:setParallax(0, 0)
         background.layer = LIGHT_BATTLE_LAYERS["background"]
         background.debug_select = false

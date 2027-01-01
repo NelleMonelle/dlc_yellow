@@ -10,14 +10,14 @@ function actor:init()
 
     self.use_light_battler_sprite = true
 
-    self.hitbox = {0, 25, 19, 14}
+    self.hitbox = { 0, 25, 19, 14 }
 
-    self.color = {1, 0, 0}
+    self.color = { 1, 0, 0 }
 
     self.flip = nil
 
     self.path = "battle/lightenemies/tellyvis"
-    self.default = ""
+    self.default = "body"
 
     self.voice = nil
     self.portrait_path = nil
@@ -28,18 +28,18 @@ function actor:init()
     self.talk_sprites = {}
 
     self.animations = {
-        ["lightbattle_hurt"] = {"hurt", 1/8, false},
-        ["lightbattle_spared"] = {"body", 1/8, false},
+        ["lightbattle_hurt"] = { "hurt", 1 / 10, false },
+        ["lightbattle_spared"] = { "body", 1 / 10, false },
     }
 
     self.offsets = {
-        ["hurt"]  = {0, 0},
-        ["spared"]  = {0, 0},
+        ["hurt"]   = { 0, 0 },
+        ["spared"] = { 0, 0 },
     }
 
     self:addLightBattlerPart("body", {
         ["create_sprite"] = function()
-            local sprite = Sprite(self.path.."/body_low_hp", 60, 109)
+            local sprite = Sprite(self.path .. "/body_low_hp", 60, 109)
             sprite:setOrigin(0.5, 1)
             sprite.layer = 400
             return sprite
@@ -48,14 +48,13 @@ function actor:init()
 
     self:addLightBattlerPart("face", {
         ["create_sprite"] = function()
-            local sprite = Sprite(self.path.."/faces/sad", 60, 109)
+            local sprite = Sprite(self.path .. "/faces/sad", 60, 109)
             sprite:setOrigin(0.5, 1)
             sprite.layer = 410
-            sprite:play(1/5)
+            sprite:play(1 / 5)
             return sprite
         end
     })
-
 end
 
 return actor

@@ -2,24 +2,17 @@ local GarbageCans, super = Class(LightWave)
 
 function GarbageCans:init()
     super.init(self)
+
     self:setArenaPosition(319, 310)
     self:setArenaSize(80, 118)
-    self.time = 7 -- room_speed * 7
+
+    self.time = 8 -- room_speed * 8
     self.darken = true
 end
 
 function GarbageCans:onStart()
-    self.timer:every(1/3, function()
-        self:spawnBullet("jandroid/garbage", Game.battle.soul.x, Game.battle.arena.top - 80, math.rad(90), 4)
-    end)
-    self.timer:after(1.5, function()
-        self:spawnBullet("jandroid/soap", Game.battle.soul.x, Game.battle.arena.top - 80, math.rad(90), 4)
-    end)
-end
-
-function GarbageCans:update()
-
-    super.update(self)
+    self:spawnBullet("jandroid/garbage_can", Game.battle.arena.x - 120, Game.battle.arena.top - 60)
+    self:spawnBullet("jandroid/warning_slippery_floor", (Game.battle.arena.left - 5) - 25, Game.battle.arena.y)
 end
 
 return GarbageCans

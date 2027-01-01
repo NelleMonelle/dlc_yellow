@@ -1,13 +1,16 @@
-local Aiming, super = Class(LightWave)
+local Disk, super = Class(LightWave)
 
-function Aiming:init()
+function Disk:init()
     super.init(self)
 
-    self.time = 300 / 30
+    self:setArenaPosition(319, 320)
+    self:setArenaSize(128, 128)
+
+    self.time = 10 -- room_speed * 10
 end
 
-function Aiming:onStart()
+function Disk:onStart()
     self:spawnBullet("goosic/disk", 320, Game.battle.arena.top - 35)
 end
 
-return Aiming
+return Disk

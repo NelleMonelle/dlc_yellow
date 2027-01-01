@@ -2,6 +2,7 @@ local Garbage, super = Class(LightBullet)
 
 function Garbage:init(x, y)
     super.init(self, x, y, "battle/bullets/jandroid/garbage")
+
     self:setOriginExact(8, 10)
     self:setScale(0.5)
     self.sprite:stop()
@@ -21,28 +22,36 @@ function Garbage:update()
     if self.physics.speed_y > self.vspeed_max then
         self.physics.speed_y = self.vspeed_max
     end
+
     local box = Game.battle.arena
-    local bbox_bottom = self.y + (6 * 0.5)
-    local bbox_left = self.x - (7 * 0.5)
-    local bbox_right = self.x + (7 * 0.5)
-    if (bbox_bottom + self.physics.speed_y) >= (box.bottom - 3) then
-        self.y = box.bottom - 3 - 9 * 0.5 -- sprite_height * 0.5
+    local bbox_bottom = self.y + 6 * self.scale_y
+    local bbox_left = self.x - 7 * self.scale_x
+    local bbox_right = self.x + 7 * self.scale_x
+    local sprite_height = self.sprite.texture:getHeight() * self.scale_y
+
+    if bbox_bottom + self.physics.speed_y >= box.bottom - 3 then
+        self.y = box.bottom - 3 - sprite_height * 0.5
         self.physics.speed_y = -self.physics.speed_y * 0.7
+
         if math.abs(self.physics.speed_y) < 0.15 then
             self.physics.speed_y = 0
         end
-        if self.bounce_noloop == false then
-            self.physics.speed_x = TableUtils.pick({-2, 2})
+
+        if not self.bounce_noloop then
+            self.physics.speed_x = TableUtils.pick({ -2, 2 })
             self.bounce_noloop = true
         end
     end
-    if (bbox_left + self.physics.speed_x) <= (box.left + 3) or (bbox_right + self.physics.speed_x) >= (box.right - 3) then
+
+    if bbox_left + self.physics.speed_x <= box.left + 3 or bbox_right + self.physics.speed_x >= box.right - 3 then
         self.physics.speed_x = -self.physics.speed_x * 0.8
+
         if math.abs(self.physics.speed_x) < 0.15 then
             self.physics.speed_x = 0
         end
     end
-    if self.fade_out == true then
+
+    if self.fade_out then
         if self.sprite.alpha > 0 then
             self.sprite.alpha = self.sprite.alpha - 0.1 * DTMULT
         else

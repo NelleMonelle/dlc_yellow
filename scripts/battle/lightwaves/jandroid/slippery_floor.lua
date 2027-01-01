@@ -2,16 +2,17 @@ local SlipperyFloor, super = Class(LightWave)
 
 function SlipperyFloor:init()
     super.init(self)
+
     self:setArenaPosition(319, 310)
     self:setArenaSize(150, 90)
+
     self.time = 7 -- room_speed * 7
     self.darken = true
 
     self.attack_interval = 40
 
-    self.timer = 0
-    self.timer_target = 15
-    self.timer_times_looped = 0
+    self.timer0 = 15
+    self.timer1 = -1
 end
 
 function SlipperyFloor:onStart()
@@ -23,35 +24,36 @@ function SlipperyFloor:onStart()
     end
 end
 
-function SlipperyFloor:spawnBullets(first)
-    if first then
-        self:spawnBullet("warning_exclamation_mark", (Game.battle.arena.left - 5) + 10, (Game.battle.arena.top + 5) + 24)
-        self:spawnBullet("warning_exclamation_mark", (Game.battle.arena.right + 5) - 10, Game.battle.arena.y)
-        self:spawnBullet("warning_exclamation_mark", (Game.battle.arena.left - 5) + 10, (Game.battle.arena.bottom + 5) - 24)
-    else
-        self:spawnBulletTo(Game.battle.mask, "jandroid/floor_bucket", (Game.battle.arena.left - 5) - 20, (Game.battle.arena.top - 5) + 20)
-        self:spawnBulletTo(Game.battle.mask, "jandroid/floor_bucket", (Game.battle.arena.right + 5) + 20, Game.battle.arena.y)
-        self:spawnBulletTo(Game.battle.mask, "jandroid/floor_bucket", (Game.battle.arena.left - 5) - 20, (Game.battle.arena.bottom + 5) - 20)
-    end
+function SlipperyFloor:onTimerDone0()
+    self:spawnBullet("warning_exclamation_mark", (Game.battle.arena.left - 5) + 10, (Game.battle.arena.top + 5) + 24)
+    self:spawnBullet("warning_exclamation_mark", (Game.battle.arena.right + 5) - 10, Game.battle.arena.y)
+    self:spawnBullet("warning_exclamation_mark", (Game.battle.arena.left - 5) + 10, (Game.battle.arena.bottom + 5) - 24)
+    self.timer1 = 15
+end
+
+function SlipperyFloor:onTimerDone1()
+    self:spawnBulletTo(Game.battle.mask, "jandroid/floor_bucket", (Game.battle.arena.left - 5) - 20, (Game.battle.arena.top - 5) + 20)
+    self:spawnBulletTo(Game.battle.mask, "jandroid/floor_bucket", (Game.battle.arena.right + 5) + 20, Game.battle.arena.y)
+    self:spawnBulletTo(Game.battle.mask, "jandroid/floor_bucket", (Game.battle.arena.left - 5) - 20, (Game.battle.arena.bottom + 5) - 20)
+    self.timer1 = self.attack_interval
 end
 
 function SlipperyFloor:update()
-    if self.timer >= self.timer_target then
-        if self.timer_times_looped == 0 then
-            self:spawnBullets(true)
-        else
-            self:spawnBullets(false)
-        end
-        self.timer = 0
-        if self.timer_times_looped < 1 then
-            self.timer_target = 15
-        else
-            self.timer_target = self.attack_interval
-        end
-        self.timer_times_looped = self.timer_times_looped + 1
+    if self.timer0 == 0 then
+        self.timer0 = -1
+        self:onTimerDone0()
+    end
+    if self.timer1 == 0 then
+        self.timer1 = -1
+        self:onTimerDone1()
     end
 
-    self.timer = self.timer + DTMULT
+    if self.timer0 > 0 then
+        self.timer0 = MathUtils.approach(self.timer0, 0, DTMULT)
+    end
+    if self.timer1 > 0 then
+        self.timer1 = MathUtils.approach(self.timer1, 0, DTMULT)
+    end
 
     super.update(self)
 end

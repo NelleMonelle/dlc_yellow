@@ -3,7 +3,7 @@ return {
         local ceroba = cutscene:getCharacter("ceroba")
         local playerLV = Game.party[1]:getLightLV()
         local playerEXP = Game.party[1]:getLightEXP()
-        local STWKills = Game:getFlag("steamworks_kills") -- kills that don't give EXP
+        local STWKills = Game:getFlag("steamworks_kills", 0) -- kills that don't give EXP
         ceroba:facePlayer()
         if not Game.world.map:getFlag("ceroba_talk") then
             cutscene:text("* ...", "dissapproving_1", "ceroba")

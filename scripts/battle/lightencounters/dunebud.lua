@@ -5,8 +5,8 @@ function Dunebud:init()
 
     self.text = "* Dunebud popped out of the sand!"
 
-    if Game:getFlag("dunes_kills") >= 13 then
-        local enemies_left = 20 - Game:getFlag("dunes_kills")
+    if Game:getFlag("dunes_kills", 0) >= 13 then
+        local enemies_left = 20 - Game:getFlag("dunes_kills", 0)
         local mus_pitch = 1
         if enemies_left > 0 then
             mus_pitch = (enemies_left / 7)

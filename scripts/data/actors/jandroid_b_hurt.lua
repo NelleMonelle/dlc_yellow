@@ -10,14 +10,14 @@ function actor:init()
 
     self.use_light_battler_sprite = true
 
-    self.hitbox = {0, 25, 19, 14}
+    self.hitbox = { 0, 25, 19, 14 }
 
-    self.color = {1, 0, 0}
+    self.color = { 1, 0, 0 }
 
     self.flip = nil
 
     self.path = "battle/lightenemies/jandroid"
-    self.default = ""
+    self.default = "spared"
 
     self.voice = nil
     self.portrait_path = nil
@@ -28,18 +28,18 @@ function actor:init()
     self.talk_sprites = {}
 
     self.animations = {
-        ["lightbattle_hurt"] = {"hurt", 1/10, false},
-        ["lightbattle_spared"] = {"spared", 1/10, false},
+        ["lightbattle_hurt"] = { "hurt", 1 / 10, false },
+        ["lightbattle_spared"] = { "spared", 1 / 10, false },
     }
 
     self.offsets = {
-        ["hurt"]  = {0, 0},
-        ["spared"]  = {0, 0},
+        ["hurt"]   = { 0, 0 },
+        ["spared"] = { 0, 0 },
     }
 
     self:addLightBattlerPart("body_bottom", {
         ["create_sprite"] = function()
-            local sprite = Sprite(self.path.."/body_bottom", 30, 96)
+            local sprite = Sprite(self.path .. "/body_bottom", 30, 96)
             sprite:setOrigin(0.5, 1)
             --sprite.layer = 400
             return sprite
@@ -48,7 +48,7 @@ function actor:init()
 
     self:addLightBattlerPart("body_middle", {
         ["create_sprite"] = function()
-            local sprite = Sprite(self.path.."/body_middle", 30, 78)
+            local sprite = Sprite(self.path .. "/body_middle", 30, 78)
             sprite:setOrigin(0.5, 1)
             --sprite.layer = 400
             return sprite
@@ -57,7 +57,7 @@ function actor:init()
 
     self:addLightBattlerPart("body_top", {
         ["create_sprite"] = function()
-            local sprite = Sprite(self.path.."/body_top_hurt", 30, 68)
+            local sprite = Sprite(self.path .. "/body_top_hurt", 30, 68)
             sprite:setOrigin(0.5, 1)
             --sprite.layer = 400
             return sprite
@@ -66,17 +66,17 @@ function actor:init()
 
     self:addLightBattlerPart("head", {
         ["create_sprite"] = function()
-            local sprite = Sprite(self.path.."/head_hurt", 30, 56)
+            local sprite = Sprite(self.path .. "/head_hurt", 30, 56)
             sprite:setOrigin(0.5, 1)
             --sprite.layer = 400
-            sprite:play(1/6)
+            sprite:play(1 / 6)
             return sprite
         end
     })
 
     self:addLightBattlerPart("broom", {
         ["create_sprite"] = function()
-            local sprite = Sprite(self.path.."/broom_hurt", 65, 100)
+            local sprite = Sprite(self.path .. "/broom_hurt", 65, 100)
             sprite:setOrigin(0.5, 1)
             --sprite.layer = 400
             return sprite
